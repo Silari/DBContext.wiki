@@ -10,7 +10,7 @@ This is the standard Discord method of inviting bots to a server. It can only be
 # Usage of the Bot
 The bot responds to commands that start with a mention - @PicartoWatch for the official instance - followed by the context you wish to activate, then the command to activate in that context. Typically the command would be followed by additional parameters, but that can vary by command. For instance, to activate the help context, you would say "@PicartoWatch help". The bot listens for commands in ALL channels it can see, though responses for contexts may be in a different channel depending on configuration.
 
-The bot will only listen to commands from users who either possess the administrator role, or have a role named after the bot, ie a role named 'PicartoWatch' for the official version. The permissions granted by the role do not matter, and can be set to whatever you wish.
+The bot will only listen to commands from users who either possess the administrator permission, or have a role named after the bot, ie a role named 'PicartoWatch' for the official version. The permissions granted by the role do not matter, and can be set to whatever you wish.
 
 Most contexts should default to displaying help if no command is given, and should have a help command to clarify the available commands. Note that most commands and context names are case-sensitive. Typically, lowercase is preferred for commands and options.
 
