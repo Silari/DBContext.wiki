@@ -10,10 +10,12 @@ This is the standard Discord method of inviting bots to a server. It can only be
 # Usage of the Bot
 The bot responds to commands that start with a mention - @PicartoWatch for the official instance - followed by the context you wish to activate, then the command to activate in that context. Typically the command would be followed by additional parameters, but that can vary by command. For instance, to activate the help context, you would say "@PicartoWatch help". The bot listens for commands in ALL channels it can see, though responses for contexts may be in a different channel depending on configuration.
 
+The bot will only listen to commands from users who either possess the administrator role, or have a role named after the bot, ie a role named 'PicartoWatch' for the official version. The permissions granted by the role do not matter, and can be set to whatever you wish.
+
 Most contexts should default to displaying help if no command is given, and should have a help command to clarify the available commands. Note that most commands and context names are case-sensitive. Typically, lowercase is preferred for commands and options.
 
 # Available Contexts
-Currently there are 3 available contexts included with dbcontexts - picarto, twitch, and piczel. All three are meant to provide notifications when streams on those services come online. As such, they all share the same available commands and options, though the output is slightly different for each based on what info the API provides. Note that each is called and configured separately - they each have their own listening channel, list of streams to watch, options, etc. The channel can of course be set the same for all three, but they must each be set.
+Currently there are 3 available contexts included with dbcontexts - picarto, twitch, and piczel. All three are meant to provide notifications when streams on those services come online. As such, they all share the same available commands and options, though the output is slightly different for each based on what info the API provides. Note that each is called and configured separately - they each have their own listening channel, list of streams to watch, options, etc. The channel can of course be set the same for all three, but they must each be set. All three contexts are currently limited to 100 watched streams per server each.
 
 # Available Commands for picarto, twitch, and piczel contexts
 These require the context to be placed first, then the command, then any needed parameters. For example, "@PicartoWatch twitch add AngriestPat" would make the twitch context give a notification when the AngriestPat channel on Twitch.tv started streaming. Streams are tracked to see which new streams come online, and which are no longer online. A short delay, roughly 10 minutes, is needed for streams to be marked as offline to prevent spamming online notifications for streams which repeatedly restart.
@@ -22,14 +24,26 @@ Sets the channel the command is ran in as the one to use for the context - notif
 ## stop
 Removes the currently set listening channel, if one has been set. 
 ## option
-Sets one or more options, separated by spaces, for the context. Multiple options from the same group are allowed, but only the last will be preserved. There are currently two option groups available
+Sets one or more options, separated by spaces, for the context. Multiple options from the same group are allowed, but only the last will be preserved. If any of the given options are unknown, the response will list them. There are currently two option groups available:
 ### Message Type
 One of 'default', 'noprev', 'simple'
-default is the standard embedded message - this typically includes the streamers avatar, a preview of the stream provided by the API, the number of viewers, channel description, and some other information as provided by the API - exact details differ between the three.
-noprev is similar to the default option, but the stream preview is not included, which leads to a smaller embed which may be preferable.
-simple is a short text message with the streamer name and a link to watch the streamer with embedding disabled.
+**default** is the standard embedded message - this typically includes the streamers avatar, a preview of the stream provided by the API, the number of viewers, channel description, and some other information as provided by the API - exact details differ between the three.
+**noprev** is similar to the default option, but the stream preview is not included, which leads to a smaller embed which may be preferable.
+**simple** is a short text message with the streamer name and a link to watch the streamer with embedding disabled.
 ### Message Edits
-One of 'delete', 'edit', 'static'
-edit is the default option and updates the notification to update changes in the stream, such as viewer counts, game played, multistream status, etc. Once the stream has been offline for roughly 10 minutes (to ensure the stream is not just temporarily disrupted) the message is edited to say the user is no longer online, and no further edits are made.
-delete is the same as edit, except that after the streamer is offline the message is deleted. 
-static messages are not edited or deleted in any way.
+One of 'edit', 'delete', 'static'
+**edit** is the default option and updates the notification to update changes in the stream, such as viewer counts, game played, multistream status, etc. Once the stream has been offline for roughly 10 minutes (to ensure the stream is not just temporarily disrupted) the message is edited to say the user is no longer online, and no further edits are made.
+**delete** is the same as edit, except that after the streamer is offline the message is deleted. 
+**static** messages are not edited or deleted in any way.
+## list
+This will output the listen channel, all watched streams (this may be quite large!), as well as the currently set options.
+## add
+Adds a single channel to the list of watched streams. The API is used to verify that the stream exists, and to correct case. Attempting to add 'angriestpat' to the twitch context will correct the channel name to 'AngriestPat', since some uses of the API or Python are case sensitive. If the API says the stream does not exist, the bot will not add the stream and return an error message. Additionally, if the stream is currently online it will be immediately announced.
+## addmult <channel1> <channel2> ...
+Similar to add, but will attempt to add multiple streams, separated by spaces. A list of all successful additions and one of failed additions will be in the response, if any.
+## remove <channel>
+Removes a stream from the list of watched streams. Note that this is case sensitive. The proper case can be seen by using the list command if needed.
+## detail <channel>
+Provides a notification of a streams status similar to the default type online notification. The given information may be slightly different, typically more detailed, due to the API command involved. This message is always static and not edited by the bot.
+## help
+Provides help for the context. Using help <command> may provide additional help for the given command.
