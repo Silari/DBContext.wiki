@@ -39,11 +39,11 @@ One of 'edit', 'delete', 'static'
 This will output the listen channel, all watched streams (this may be quite large!), as well as the currently set options.
 ## add
 Adds a single channel to the list of watched streams. The API is used to verify that the stream exists, and to correct case. Attempting to add 'angriestpat' to the twitch context will correct the channel name to 'AngriestPat', since some uses of the API or Python are case sensitive. If the API says the stream does not exist, the bot will not add the stream and return an error message. Additionally, if the stream is currently online it will be immediately announced.
-## addmult <channel1> <channel2> ...
+## addmult \<channel1\> \<channel2\> ...
 Similar to add, but will attempt to add multiple streams, separated by spaces. A list of all successful additions and one of failed additions will be in the response, if any.
-## remove <channel>
+## remove \<channel\>
 Removes a stream from the list of watched streams. Note that this is case sensitive. The proper case can be seen by using the list command if needed.
-## detail <channel>
+## detail \<channel\>
 Provides a notification of a streams status similar to the default type online notification. The given information may be slightly different, typically more detailed, due to the API command involved. This message is always static and not edited by the bot.
 ## help
 Provides help for the context. Using help <command> may provide additional help for the given command.
