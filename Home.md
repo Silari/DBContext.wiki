@@ -1,0 +1,35 @@
+Welcome to the DBContext wiki!
+
+This page covers the usage of bots based on dbcontext, particularly the instance running as the PicartoWatch bot. Much of the following would apply to any instance of dbcontext, but their invite link and user name would of course differ.
+
+# Inviting to Your Server
+The bot can be invited to a server using the [invite link.](https://discordapp.com/api/oauth2/authorize?client_id=553335277704445953&scope=bot&permissions=478272)
+
+This is the standard Discord method of inviting bots to a server. It can only be done for a server to which you have the Administrator privilege. The permissions it requires are minimal - read and send messages, view message history, embed links, mention everyone, add reactions, and use external emojis. Currently it does not use all these features, but future updates may. Additionally some features are only used if certain options are set.
+
+# Usage of the Bot
+The bot responds to commands that start with a mention - @PicartoWatch for the official instance - followed by the context you wish to activate, then the command to activate in that context. Typically the command would be followed by additional parameters, but that can vary by command. For instance, to activate the help context, you would say "@PicartoWatch help". The bot listens for commands in ALL channels it can see, though responses for contexts may be in a different channel depending on configuration.
+
+Most contexts should default to displaying help if no command is given, and should have a help command to clarify the available commands. Note that most commands and context names are case-sensitive. Typically, lowercase is preferred for commands and options.
+
+# Available Contexts
+Currently there are 3 available contexts included with dbcontexts - picarto, twitch, and piczel. All three are meant to provide notifications when streams on those services come online. As such, they all share the same available commands and options, though the output is slightly different for each based on what info the API provides. Note that each is called and configured separately - they each have their own listening channel, list of streams to watch, options, etc. The channel can of course be set the same for all three, but they must each be set.
+
+# Available Commands for picarto, twitch, and piczel contexts
+These require the context to be placed first, then the command, then any needed parameters. For example, "@PicartoWatch twitch add AngriestPat" would make the twitch context give a notification when the AngriestPat channel on Twitch.tv started streaming. Streams are tracked to see which new streams come online, and which are no longer online. A short delay, roughly 10 minutes, is needed for streams to be marked as offline to prevent spamming online notifications for streams which repeatedly restart.
+## listen
+Sets the channel the command is ran in as the one to use for the context - notifications of new streams and responses for certain commands will be put here. As such, certain commands will not work until a listen channel is set.
+## stop
+Removes the currently set listening channel, if one has been set. 
+## option
+Sets one or more options, separated by spaces, for the context. Multiple options from the same group are allowed, but only the last will be preserved. There are currently two option groups available
+### Message Type
+One of 'default', 'noprev', 'simple'
+default is the standard embedded message - this typically includes the streamers avatar, a preview of the stream provided by the API, the number of viewers, channel description, and some other information as provided by the API - exact details differ between the three.
+noprev is similar to the default option, but the stream preview is not included, which leads to a smaller embed which may be preferable.
+simple is a short text message with the streamer name and a link to watch the streamer with embedding disabled.
+### Message Edits
+One of 'delete', 'edit', 'static'
+edit is the default option and updates the notification to update changes in the stream, such as viewer counts, game played, multistream status, etc. Once the stream has been offline for roughly 10 minutes (to ensure the stream is not just temporarily disrupted) the message is edited to say the user is no longer online, and no further edits are made.
+delete is the same as edit, except that after the streamer is offline the message is deleted. 
+static messages are not edited or deleted in any way.
