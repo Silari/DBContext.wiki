@@ -1,5 +1,5 @@
 # Issues to resolve to migrate to Discord.py 1.0+
-Snowflakes are now int instead of str. pwcontext will need to be converted for stored server and channel ids
+Snowflakes are now int instead of str. pwcontext will need to be converted for stored server and channel ids - DONE. New ones should be saved properly automatically. Need to check for any needed converts from int->string for printing
 
 server is now guild. Any instance of <class>.server will need to be changed. done
 
