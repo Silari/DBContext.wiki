@@ -3,9 +3,9 @@ Snowflakes are now int instead of str. pwcontext will need to be converted for s
 
 server is now guild. Any instance of <class>.server will need to be changed. done
 
-editing and deleting messages is done with the Message instance of that message. May be easier for that at least. fetching the message was moved to abc.Messageable.fetch_message(id)
+editing and deleting messages is done with the Message instance of that message. May be easier for that at least. fetching the message was moved to abc.Messageable.fetch_message(id) - done
 
-Message.embeds is now a list of Embed objects instead of dict objects. Need to redo message editing and how they update the embed.
+Message.embeds is now a list of Embed objects instead of dict objects. Need to redo message editing and how they update the embed. - done
 
 client.is_closed() instead of just is_closed - DONE
 
