@@ -23,7 +23,7 @@ These require the context to be placed first, then the command, then any needed 
 Sets the channel the command is ran in as the one to use for the context - notifications of new streams and responses for certain commands will be put here. As such, certain commands will not work until a listen channel is set.
 ## stop
 Removes the currently set listening channel, if one has been set. 
-## option
+## option \<option1\> \<option2\> ...
 Sets one or more options, separated by spaces, for the context. Multiple options from the same group are allowed, but only the last will be preserved. If any of the given options are unknown, the response will list them. There are currently two option groups available:
 ### Message Type
 One of 'default', 'noprev', 'simple'
@@ -37,12 +37,15 @@ One of 'edit', 'delete', 'static'
 **static** messages are not edited or deleted in any way.
 ## list
 This will output the listen channel, all watched streams (this may be quite large!), as well as the currently set options.
-## add
+## add \<channel\>
 Adds a single channel to the list of watched streams. The API is used to verify that the stream exists, and to correct case. Attempting to add 'angriestpat' to the twitch context will correct the channel name to 'AngriestPat', since some uses of the API or Python are case sensitive. If the API says the stream does not exist, the bot will not add the stream and return an error message. Additionally, if the stream is currently online it will be immediately announced.
 ## addmult \<channel1\> \<channel2\> ...
-Similar to add, but will attempt to add multiple streams, separated by spaces. A list of all successful additions and one of failed additions will be in the response, if any.
+Similar to add, but will attempt to add multiple streams, separated by spaces. A list of all successful additions and a list of failed additions will be in the response, if any.
 ## remove \<channel\>
 Removes a stream from the list of watched streams. Note that this is case sensitive. The proper case can be seen by using the list command if needed.
+## removemult \<channel1\> \<channel2\> ...
+### _New in 0.5_ 
+Similar to remove, but will attempt to remove multiple streams, separated by spaces. A list of all successful removals and a list of failed removals will be in the response, if any.
 ## detail \<channel\>
 Provides a notification of a streams status similar to the default type online notification. The given information may be slightly different, typically more detailed, due to the API command involved. This message is always static and not edited by the bot.
 ## help
