@@ -17,7 +17,7 @@ Most contexts should default to displaying help if no command is given, and shou
 # Built-In Contexts
 There are 3 built-in contexts included as part of the core dbcontext code - help, debug, and manage. 'help' only covers general bot help - each context maintains it's own help section. 'debug' is used for testing and includes commands to send a message to all listening channels for important announcements - generally updates, or long down times. 'manage' is used to control who can access bot commands. It requires the Manage Roles permission for the add and remove commands. If the permission is not given, attempting to use commands that require it will prompt a message stating they are disabled. Using the 'manage help' command will also check for the permission, and prompt the user to provide it if they wish to use this module.
 
-#Available Commands for manage context
+#Available Commands for manage context - _New in 0.5_
 ## check \<username#0000\> \<username#0001\> ...
 Checks if one or more usernames have access to bot commands. If a user is an administrator, their name will be listed followed by ":admin". If they are not, but have the required role, they are listed followed by ":role". Users without permissions are listed separately. A third list is used for any users not found in the server.
 
