@@ -1,3 +1,54 @@
+# 0.7 from 0.6 Changelog:
+### GENERAL
+* Added stream length to edited announcement messages.
+* listen command changed to allow mentioning a channel to make it the announcement channel. If none given, it is still the channel the command was given in.
+* add command now allows mentioning a channel after the stream name to make that stream announce in the mentioned channel, rather than the default listen channel.
+* addmult also now allows mentioning a channel to set a channel override for all the channels given. It can be anywhere in the command.
+* addmult now strips a trailing comma from channel names if present, to allow for copy/pasting the output of the list command without modification.
+* remove and removemult commands now deletes/stops editing current announcement for the deleted stream.
+* Fixed an issue where streams were marked as offline before the proper wait time.
+* Quitting using the debug quit command now exits with status code 42, to allow for checking of intentional stoppage.
+* * Bot exit due to other reasons (SIGINT/SIGTERM/etc) is handled better, but still needs work.
+* API based modules now track if the last API update succeeded. Failure will be noted in the list command.
+### BACKEND IMPROVEMENTS
+* API modules all share a ClientSession instance.
+* API calls have more stringent timeouts for server responses.
+* Added acallapi, async function to get the given URL, with optional headers. This is used to centralize API handling.
+* * All API calls in APIContext, Picartoclass, Piczelclass, and Twitchclass use acallapi now.
+* Added resolvechannel to APIContext, which determines what channel to send a message to based on server, channel overrides, and eventually global settings.  
+* updateparsed added to APIContext, used by Picarto+Piczel. Twitch still overrides.
+* agetchannel added to APIContext, and result modified by subclasses as necessary.
+* Number of updates before declaring a stream offline moved to variable, as it's used in multiple places now.
+* removemsg in APIContext now accepts a list of servers to remove from
+* Bot no longer attempts to split message until all checks are true - very minor optimization.
+# 0.6 from 0.5 Changelog:
+### GENERAL
+* Data saving made more robust, and most errors should be found before attempting to save data.
+* Activity is re-set when resuming connection.
+* list command for all modules links to the set announcement channel, instead of just saying the name.
+* API based modules rewritten to be classes, inheriting from a common basecontext class.
+* basecontext caches record IDs to avoid needing multiple calls.
+* basecontext handles attempting announcement in a server it is not a member of.
+* basecontext handles attempting editing announcement when no announcement was saved.
+* basecontext uses more specific exceptions for error catching, to avoid hiding unexpected errors.
+* Closing the bot is handled more gracefully.
+* Twitch module now uses properly aiohttp for all connections.
+* Added a small purpose-built module for one server to handle unwanted role changes.'''
+# 0.5 from 0.4 Changelog:
+### GENERAL
+* Updated for discord.py current version: 1.1.1.
+* * This should make the bot considerably more reliable in case of internet or server outages.
+* Link to online version of help on the github page added.
+* Added removemult command - removes multiple streams, separated by space, same as addmult.
+* Bot nows shows the typing status while responding to commands.
+* Updated API parsing to handle 0-byte returns. Update will be skipped for that cycle.
+* * Both picarto and piczel were updated. Twitch has not due to differences in the API.
+* Changed internal handling of module data - no longer passed to the handler.
+* Fixed list command for all modules not checking if server options exist.
+* Fixed addmult command for all modules failing if channel was already added.
+* Changed data storage name to dbcontexts.bin.
+### MANAGE MODULE - NEW
+* Added. Allows for easier managing of roles allowing bot usage. Requires Manage Roles permission!'''
 # 0.4 from 0.3 Changelog:
 ### GENERAL
 * Add piczel.tv support.
