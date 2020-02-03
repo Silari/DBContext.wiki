@@ -1,29 +1,29 @@
 # 0.8 from 0.7 Changelog:
 ### GENERAL
-Added adult/noadult option. Will hide streams that are marked as adult, if the API supports it.
-  Please note that this is based on the streamer setting that option appropriately, and that previews may be cached from non-safe periods both on the API and user side.
-  Do not rely on this option to perfectly shield your users from potentially NSFW content.
-  list command will state if adult streams are enabled or not.
-'manage check' command now explicitly lists if members are a bot: bots never have permission to address the bot.
-'manage create <channelmention>' command added - will create the bot role if necessary, and then add a permission override for the given channel for read + send messages.
-stop command now unsets announcement channel and prevents new announcements from being made, even if they have an overridden announcement channel.
-  Using listen will start announcements again. Old announcements will still be edited/removed when applicable.
-  list command will state if the stop command is currently active.
-list command now shows channel overrides when present.
-announce command will cause the bot to announce any live streams that have not been announced.
-calling the help module with a context name will pass the help command to that module.
-Fixed an error in basecontext that prevented help from working.
-twitch streams now handle not having a game id set.
-'streamoption <streamname> <option>' command added, which sets an option only for the given stream.
+* Added adult/noadult option. Will hide streams that are marked as adult, if the API supports it.
+*   Please note that this is based on the streamer setting that option appropriately, and that previews may be cached from non-safe periods both on the API and user side.
+* * Do not rely on this option to perfectly shield your users from potentially NSFW content.
+* * list command will state if adult streams are enabled or not.
+* 'manage check' command now explicitly lists if members are a bot: bots never have permission to address the bot.
+* 'manage create <channelmention>' command added - will create the bot role if necessary, and then add a permission override for the given channel for read + send messages.
+* stop command now unsets announcement channel and prevents new announcements from being made, even if they have an overridden announcement channel.
+* * Using listen will start announcements again. Old announcements will still be edited/removed when applicable.
+* * list command will state if the stop command is currently active.
+* list command now shows channel overrides when present.
+* announce command will cause the bot to announce any live streams that have not been announced.
+* calling the help module with a context name will pass the help command to that module.
+* Fixed an error in basecontext that prevented help from working.
+* twitch streams now handle not having a game id set.
+* 'streamoption <streamname> <option>' command added, which sets an option only for the given stream.
 ### BACKEND IMPROVEMENTS
-getoption added to APIContext, which handles reading options on a per stream, per context, global, and default basis automatically.
-setstreamoption added to APIContext, which sets stream based override options.
-NotFound errors when updating/removing announcement messages are now handled properly; the saved message id is removed.
-getglobal function added to module+class based contexts when added.
-  Allows retrieving globally set values for options, as well as default values.
-  Default values currently working, setting global values not yet added.
-Some functions in APIContext now raise NotImplementedError, as they must be overridden.
-basecontext announce function now uses the same code for single and normal announcements.
+* getoption added to APIContext, which handles reading options on a per stream, per context, global, and default basis automatically.
+* setstreamoption added to APIContext, which sets stream based override options.
+* NotFound errors when updating/removing announcement messages are now handled properly; the saved message id is removed.
+* getglobal function added to module+class based contexts when added.
+* * Allows retrieving globally set values for options, as well as default values.
+* * Default values currently working, setting global values not yet added.
+* Some functions in APIContext now raise NotImplementedError, as they must be overridden.
+* basecontext announce function now uses the same code for single and normal announcements.
 # 0.7 from 0.6 Changelog:
 ### GENERAL
 * Added stream length to edited announcement messages.
