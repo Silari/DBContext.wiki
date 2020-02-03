@@ -1,5 +1,5 @@
-#0.8 from 0.7 Changelog:
-###GENERAL
+# 0.8 from 0.7 Changelog:
+### GENERAL
 Added adult/noadult option. Will hide streams that are marked as adult, if the API supports it.
   Please note that this is based on the streamer setting that option appropriately, and that previews may be cached from non-safe periods both on the API and user side.
   Do not rely on this option to perfectly shield your users from potentially NSFW content.
@@ -15,7 +15,7 @@ calling the help module with a context name will pass the help command to that m
 Fixed an error in basecontext that prevented help from working.
 twitch streams now handle not having a game id set.
 'streamoption <streamname> <option>' command added, which sets an option only for the given stream.
-###BACKEND IMPROVEMENTS
+### BACKEND IMPROVEMENTS
 getoption added to APIContext, which handles reading options on a per stream, per context, global, and default basis automatically.
 setstreamoption added to APIContext, which sets stream based override options.
 NotFound errors when updating/removing announcement messages are now handled properly; the saved message id is removed.
