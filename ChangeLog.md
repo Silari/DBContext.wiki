@@ -15,6 +15,8 @@
 * Fixed an error in basecontext that prevented help from working.
 * twitch streams now handle not having a game id set.
 * 'streamoption <streamname> <option>' command added, which sets an option only for the given stream.
+### PICZEL
+* Modified code for API change to avatar url location
 ### BACKEND IMPROVEMENTS
 * getoption added to APIContext, which handles reading options on a per stream, per context, global, and default basis automatically.
 * setstreamoption added to APIContext, which sets stream based override options.
