@@ -1,3 +1,40 @@
+# 0.9 from 0.8 Changelog:
+### GENERAL
+* Added resume command - resumes announcements after stop command.
+* * stop command no longer unsets the announcement channel.
+* Added new adult options - showadult (default, show all adults streams), hideadult (adult streams never have a preview), and no adult (adult streams are not announced, hides preview if already announced).
+* Added timestamp to picarto/piczel/twitch thumbnail URLs to avoid Discord's overly long caching.
+* Added new option - clear. Removes all set options (except announce channel).
+* Added streamoption command. Allows setting any option on a per stream basis, rather than server wide. Can also set announcement channel for the stream.
+* Changed removemult command to allow a trailing ',' same as addmult does.
+* Stream length times are more accurate in cases of API/bot downtime; uses API info to get the length of a stream.
+* * Limited use on Picarto due to API constraints - stream length isn't given when checking online streams, only the detailed channel info (which is only used by detailannounce). If this data is added later, the bot will automatically use it.
+* Added stream length time to picarto/piczel/twitch detail announce, rearranged order of items.
+* Added follower count to piczel detailed announce.
+* Bot will check if it lacks permission to send messages to the listen channel, and add the issue to it's response to the command.
+* * Note that if the listen channel is where the command was sent, the reply will fail due to the issue.
+* * There is already a PM sent to the user if that is the case.
+* Fixed bug in announce command that caused it to count all live streams instead of just non-announced ones.
+announce and help commands will now include a message if the last API update failed.
+* Fixed and updated help commands, rewrote some to add details/clarity. 
+* API reads will return None if the API call timed out, allowing for more detailed error messages.
+* * Currently, detailannounce will explicitly state if the API call timed out.
+* API reads will return 0 if the API returns a Not Found error.
+* * Currently, add and detailannounce will explicitly state if the requested stream was not found.
+announce handles Forbidden errors when sending the announcement.
+* Added missing help description for manage create command.
+* Fixed add command always stating the message channel was being used for announcements even when mentioning a channel.
+* Fixed listen always using the message channel as the listen target, even when mentioning a channel.
+### Twitch
+* Fixed issue with Twitch API when gameid is set to an empty string.
+### BACKEND IMPROVEMENTS
+* Moved check in add for too many streams to first test.
+* streamtime only uses a duration instance to calculate time instead of a Discord snowflake.
+* Added getrectime to basecontext, picarto, twitch, and piczel classes. Uses API info to get the length of a stream. Limited use on Picarto due to API constraints.
+* streammsg now uses the longer of getrectime and the message snowflake when determining stream length.
+* Fixed basecontext embed functions not having 'snowflake' parameter.
+* basecontext uses getmsgid to retrieve saved messages in all locations.
+* Remove trailing period from streamtime short response.
 # 0.8 from 0.7 Changelog:
 ### GENERAL
 * Added adult/noadult option. Will hide streams that are marked as adult, if the API supports it.
