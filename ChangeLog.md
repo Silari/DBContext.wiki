@@ -1,30 +1,34 @@
 # 0.9 from 0.8 Changelog:
 ### GENERAL
 * Added resume command - resumes announcements after stop command.
-* * stop command no longer unsets the announcement channel.
+  * stop command no longer unsets the announcement channel.
 * Added new adult options - showadult (default, show all adults streams), hideadult (adult streams never have a preview), and no adult (adult streams are not announced, hides preview if already announced).
 * Added timestamp to picarto/piczel/twitch thumbnail URLs to avoid Discord's overly long caching.
 * Added new option - clear. Removes all set options (except announce channel).
 * Added streamoption command. Allows setting any option on a per stream basis, rather than server wide. Can also set announcement channel for the stream.
+  * This command was technically in the previous release, but unfinished and broken. The command is now finished and works properly.
 * Changed removemult command to allow a trailing ',' same as addmult does.
 * Stream length times are more accurate in cases of API/bot downtime; uses API info to get the length of a stream.
-* * Limited use on Picarto due to API constraints - stream length isn't given when checking online streams, only the detailed channel info (which is only used by detailannounce). If this data is added later, the bot will automatically use it.
+  * Limited use on Picarto due to API constraints - stream length isn't given when checking online streams, only the detailed channel info (which is only used by detailannounce). If this data is added later, the bot will automatically use it.
 * Added stream length time to picarto/piczel/twitch detail announce, rearranged order of items.
 * Added follower count to piczel detailed announce.
 * Bot will check if it lacks permission to send messages to the listen channel, and add the issue to it's response to the command.
-* * Note that if the listen channel is where the command was sent, the reply will fail due to the issue.
-* * There is already a PM sent to the user if that is the case.
+  * Note that if the listen channel is where the command was sent, the reply will fail due to the issue.
+  * There is already a PM sent to the user if that is the case.
 * Fixed bug in announce command that caused it to count all live streams instead of just non-announced ones.
 announce and help commands will now include a message if the last API update failed.
 * Fixed and updated help commands, rewrote some to add details/clarity. 
 * API reads will return None if the API call timed out, allowing for more detailed error messages.
-* * Currently, detailannounce will explicitly state if the API call timed out.
+  * Currently, detailannounce will explicitly state if the API call timed out.
 * API reads will return 0 if the API returns a Not Found error.
-* * Currently, add and detailannounce will explicitly state if the requested stream was not found.
+  * Currently, add and detailannounce will explicitly state if the requested stream was not found.
 announce handles Forbidden errors when sending the announcement.
 * Added missing help description for manage create command.
 * Fixed add command always stating the message channel was being used for announcements even when mentioning a channel.
 * Fixed listen always using the message channel as the listen target, even when mentioning a channel.
+* Fix for removemsg when 'image' wasn't in the embed
+* Added check for HTML response to JSON decode error in basecontext.
+* Removed changelog, removed 'help versions' command. 'help' and 'help changelog' now links to the online changelog.
 ### Twitch
 * Fixed issue with Twitch API when gameid is set to an empty string.
 ### BACKEND IMPROVEMENTS
@@ -38,14 +42,14 @@ announce handles Forbidden errors when sending the announcement.
 # 0.8 from 0.7 Changelog:
 ### GENERAL
 * Added adult/noadult option. Will hide streams that are marked as adult, if the API supports it.
-*   Please note that this is based on the streamer setting that option appropriately, and that previews may be cached from non-safe periods both on the API and user side.
-* * Do not rely on this option to perfectly shield your users from potentially NSFW content.
-* * list command will state if adult streams are enabled or not.
+  * Please note that this is based on the streamer setting that option appropriately, and that previews may be cached from non-safe periods both on the API and user side.
+  * Do not rely on this option to perfectly shield your users from potentially NSFW content.
+  * list command will state if adult streams are enabled or not.
 * 'manage check' command now explicitly lists if members are a bot: bots never have permission to address the bot.
 * 'manage create <channelmention>' command added - will create the bot role if necessary, and then add a permission override for the given channel for read + send messages.
 * stop command now unsets announcement channel and prevents new announcements from being made, even if they have an overridden announcement channel.
-* * Using listen will start announcements again. Old announcements will still be edited/removed when applicable.
-* * list command will state if the stop command is currently active.
+  * Using listen will start announcements again. Old announcements will still be edited/removed when applicable.
+  * list command will state if the stop command is currently active.
 * list command now shows channel overrides when present.
 * announce command will cause the bot to announce any live streams that have not been announced.
 * calling the help module with a context name will pass the help command to that module.
@@ -59,8 +63,8 @@ announce handles Forbidden errors when sending the announcement.
 * setstreamoption added to APIContext, which sets stream based override options.
 * NotFound errors when updating/removing announcement messages are now handled properly; the saved message id is removed.
 * getglobal function added to module+class based contexts when added.
-* * Allows retrieving globally set values for options, as well as default values.
-* * Default values currently working, setting global values not yet added.
+  * Allows retrieving globally set values for options, as well as default values.
+  * Default values currently working, setting global values not yet added.
 * Some functions in APIContext now raise NotImplementedError, as they must be overridden.
 * basecontext announce function now uses the same code for single and normal announcements.
 # 0.7 from 0.6 Changelog:
@@ -73,7 +77,7 @@ announce handles Forbidden errors when sending the announcement.
 * remove and removemult commands now deletes/stops editing current announcement for the deleted stream.
 * Fixed an issue where streams were marked as offline before the proper wait time.
 * Quitting using the debug quit command now exits with status code 42, to allow for checking of intentional stoppage.
-* * Bot exit due to other reasons (SIGINT/SIGTERM/etc) is handled better, but still needs work.
+  * Bot exit due to other reasons (SIGINT/SIGTERM/etc) is handled better, but still needs work.
 * API based modules now track if the last API update succeeded. Failure will be noted in the list command.
 ### BACKEND IMPROVEMENTS
 * API modules all share a ClientSession instance.
@@ -102,12 +106,12 @@ announce handles Forbidden errors when sending the announcement.
 # 0.5 from 0.4 Changelog:
 ### GENERAL
 * Updated for discord.py current version: 1.1.1.
-* * This should make the bot considerably more reliable in case of internet or server outages.
+  * This should make the bot considerably more reliable in case of internet or server outages.
 * Link to online version of help on the github page added.
 * Added removemult command - removes multiple streams, separated by space, same as addmult.
 * Bot nows shows the typing status while responding to commands.
 * Updated API parsing to handle 0-byte returns. Update will be skipped for that cycle.
-* * Both picarto and piczel were updated. Twitch has not due to differences in the API.
+  * Both picarto and piczel were updated. Twitch has not due to differences in the API.
 * Changed internal handling of module data - no longer passed to the handler.
 * Fixed list command for all modules not checking if server options exist.
 * Fixed addmult command for all modules failing if channel was already added.
@@ -122,18 +126,18 @@ announce handles Forbidden errors when sending the announcement.
 * Minor internal code changes to better support context framework.
 * Background tasks are now properly cancelled on exit, refactored task creation.
 * Important messages are sent to any server which has registered a listening channel.
-*  * Typically these are announcements of update rollouts, or possibly downtimes
+  * Typically these are announcements of update rollouts, or possibly downtimes
 ### PICZEL MODULE - NEW
 * Added. Commands are identical to picarto module, minor output differences.
 ### PICARTO MODULE
 * Split into own module, instead of inline with discordbot code.
 * Detail command now returns a message if a user was not provided.
 * Now supports editing of announcement messages with current info, including if stream is offline
-*  * Optionally, can delete the announcement when channel goes offline
+  * Optionally, can delete the announcement when channel goes offline
 ### TWITCH MODULE
 * Detail command now returns a message if a user was not provided.
 * Now supports editing of announcement messages with current info, including if stream is offline
-*  *  Optionally, can delete the announcement when channel goes offline
+  *  Optionally, can delete the announcement when channel goes offline
 # 0.3 from 0.2 Changelog:
 ### GENERAL
 * Added Twitch.tv stream support.
@@ -154,7 +158,7 @@ announce handles Forbidden errors when sending the announcement.
 * Change trigger to be an @mention
 * Bot now ignores all bot users.
 * Users with a Role named <Bot Discord Name> have permission to use bot commands.
-*  *  Administrators on the server will always have permission to use commands.
+  *  Administrators on the server will always have permission to use commands.
 * Removed some debug stuff.
 * Added code to hopefully save data if process is SIGTERMd. Periodic saves coming soon.
 ### PICARTO MODULE
