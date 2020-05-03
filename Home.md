@@ -3,9 +3,9 @@ Welcome to the DBContext wiki!
 This page covers the usage of bots based on dbcontext, particularly the instance running as the PicartoWatch bot. Much of the following would apply to any instance of dbcontext, but their invite link and user name would of course differ.
 
 # Inviting to Your Server
-The bot can be invited to a server using the [invite link.](https://discordapp.com/api/oauth2/authorize?client_id=553335277704445953&scope=bot&permissions=268913728)
+The bot can be invited to a server using the [invite link.](https://discordapp.com/oauth2/authorize?client_id=553335277704445953&scope=bot&permissions=268921920)
 
-This is the standard Discord method of inviting bots to a server. It can only be done for a server to which you have the Manage Server privilege. The permissions it requires are: read and send messages, view message history, embed links, mention everyone, add reactions, use external emojis, and manage roles. Currently it does not use all these features, but future updates may. Additionally some features are only used if certain options/commands are used.
+This is the standard Discord method of inviting bots to a server. It can only be done for a server to which you have the Manage Server privilege. The permissions it requires are: read and send messages, view message history, embed links, mention everyone, add reactions, use external emojis, manage messages, and manage roles. Many features are only used if certain options/commands are used, but the first three are required for the bots basic functionality.
 
 # Usage of the Bot
 The bot responds to commands that start with a mention - @PicartoWatch for the official instance - followed by the context you wish to activate, then the command to activate in that context. Typically the command would be followed by additional parameters, but that can vary by command. For instance, to activate the help context, you would say "@PicartoWatch help". The bot listens for commands in ALL channels it can see, though responses for contexts may be in a different channel depending on configuration.
