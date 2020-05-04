@@ -9,10 +9,13 @@ This is the standard Discord method of inviting bots to a server. It can only be
 
 
 # Basic Example of usage
-Once the bot is in the server, you can set it to watch a stream with just 2 commands. The following example uses the twitch module, but piczel and picarto work the same. Commands can be given in any channel the bot can read, by anyone with the Manage Server permission. This includes Administrators and the server owner.
+Once the bot is in the server, you can set it to watch a stream with just 2 commands. The following example uses the twitch module, but piczel and picarto work the same. In the channel you want to use for your announcements, say the following commands:
 
-`@PicartoWatch twitch channel #channel`
+`@PicartoWatch twitch channel`
 
 `@PicartoWatch twitch add AngriestPat`
 
-The channel command tells it what channel to put announcements in, and the add command tells it to add a new stream to announce. Once the stream comes online, the bot will send a message announcing it. The other pages on this wiki give more details on the available commands and options.
+The channel command tells it what channel to put announcements in, and the add command tells it to add a new stream to announce. Once the stream comes online, the bot will send a message announcing it. The other pages on this wiki give more details on the available commands and options. 
+
+# Notes on Documentation
+Where a command asks for a \<ChannelMention\>, it means using the #channelname format such that it creates a clickable channel mention.
