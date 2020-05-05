@@ -1,3 +1,38 @@
+# 1.0 Changelog:
+FULL RELEASE WOO
+
+New updates should come a bit more quickly and be smaller in scope, now that I have most of the breaking changes stuff out of the way.
+### GENERAL
+* Added notifyon and notifyoff commands to manage, which manages a role that gets notified when streams come online.
+* Removed 'add' command, renamed 'addmult' to 'add', as there was no benefit to having separate commands.
+  * add will announce up to one live stream, same as the old add command.
+* Removed 'remove' command, renamed 'removemult' to 'remove', as there was no benefit to having separate commands.
+* Changed 'listen' command to 'channel'
+* The role to allow bot management had it's name changed to 'StreamManage', to avoid a Discord bug that causes issues if a role shares a name with a user (it often mentions the wrong one). The old role name will still work for a short while as a stopgap until people have a chance to fix it. The manage module will create a new role with the new name when used, so anyone with the old role should be able to 'manage add' themselves and the bot will give them the new one.
+* Added 'perms' command to the manage module, checks if bot has the needed permissions to run.
+* Added 'setupchan' command to the manage module, sets permissions on the given channel to be read only for @everyone, and adds an override for send messages to the bot, and the StreamManage role. 
+* Messages are now marked as offline immediately via editing the content.
+  * After the normal delay, the message and embed will be edited same as previous versions.
+  * If the stream comes back online before the timeout, the message will be edited to the normal online announcement.
+* If stream API is down, messages are edited (if enabled) after 5 mins with this info.
+  * Logs are also made at this point to help debugging.
+  * Once the stream is back up, normal message editing will resume.
+* Bot now also listens to anyone possessing the Manage Server permission, which is the permission required to invite the bot to the server.
+### Twitch
+* 'options help' no longer lists adult options on twitch - the API does not provide that info, and thus streams are always assume to be non-adult.
+### BACKEND IMPROVEMENTS
+* add command moved to separate function outside handler, may move more as needed
+  * add command now uses the agetchanneloffline function instead. Mostly this is an alias for the agetchannel, but for twitch uses a different API call that works whether or not the stream is online.
+* Added regular and nickname mention check to on_command.
+* Removed Client reference from modules. A limited version is instead passed.
+* twitchclass and apitoken modified to use OAuth, as it's now required for that API.
+* announcement editing always unsupresses embeds.
+* basecontext + child classes track how many of the last updates have failed.
+* Update task for stream modules reworked; less work is done on streams no one is watching.
+* Additionally, update task now depends on real time since last update for streams, instead of counting # of API updates since last update.
+  *  This means messages should all update immediately after the API resumes after a long down time.
+* Added additional error logging to the message handler.
+* Modules now have a mechanism for saving temporary data, used when restarting the bot via the quit command.
 # 0.9 from 0.8 Changelog:
 ### GENERAL
 * Added resume command - resumes announcements after stop command.
@@ -83,7 +118,7 @@ announce handles Forbidden errors when sending the announcement.
 * API modules all share a ClientSession instance.
 * API calls have more stringent timeouts for server responses.
 * Added acallapi, async function to get the given URL, with optional headers. This is used to centralize API handling.
-* * All API calls in APIContext, Picartoclass, Piczelclass, and Twitchclass use acallapi now.
+  * All API calls in APIContext, Picartoclass, Piczelclass, and Twitchclass use acallapi now.
 * Added resolvechannel to APIContext, which determines what channel to send a message to based on server, channel overrides, and eventually global settings.  
 * updateparsed added to APIContext, used by Picarto+Piczel. Twitch still overrides.
 * agetchannel added to APIContext, and result modified by subclasses as necessary.
