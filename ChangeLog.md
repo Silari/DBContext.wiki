@@ -33,6 +33,9 @@ New updates should come a bit more quickly and be smaller in scope, now that I h
   *  This means messages should all update immediately after the API resumes after a long down time.
 * Added additional error logging to the message handler.
 * Modules now have a mechanism for saving temporary data, used when restarting the bot via the quit command.
+### HOTFIX - 
+* Fixed exception handlers using Discord.Forbidden instead of discord.Forbidden
+* Fixed errors in help text: devinvite instead of invite, and two '/n' that were missing the 'n'
 # 0.9 from 0.8 Changelog:
 ### GENERAL
 * Added resume command - resumes announcements after stop command.
