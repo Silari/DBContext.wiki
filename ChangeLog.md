@@ -1,3 +1,21 @@
+# 1.1 Changelog:
+### GENERAL
+* manage modules check, add, and remove commands will now accept usernames in mention, username#0000, or user id format.
+* Messages in the temp offline state are edited to match the fully offline state: 'Stream lasted'
+* Fixes to the notify system
+  * Bot will warn if it isn't able to assign the notify role due to position.
+  * notifyon command will remake the message if it isn't found.
+* Channels are now validated before being set to avoid a potential exploit.
+### PICZEL
+* Piczel previews were fixed to actually work - previously they were static images that did not reflect the stream.
+* Piczel output changed slightly to match Picarto
+### BACKEND
+* Added StreamRecord and subclasses to handle differences between the API and save significant RAM.
+* Refactored updatemsg to return early if update isn't needed. Corrected bug where it would quit early instead of skipping
+ to the next server.
+* Lots of fixes for style and general cleanup of code. Documentation added to most functions.
+* Added restart command, which saves tempdata same as quit.
+* detailembed for all contexts now uses streammsg instead of it's own message.
 # 1.0 Changelog:
 FULL RELEASE WOO
 
