@@ -18,7 +18,7 @@ Gives a list of the available commands with a short description. The message als
 ### perms \<Optional ChannelMention\>
 Checks that the bot has all it's needed permissions, including a higher position than the manage and notify roles if they exist. The bot will respond with a message indicating no permissions are missing, or will list any permissions that are missing along with the reason the permission is needed by the bot/what features won't work unless the permission is restored. If a channel is mentioned, the bot will check if it specifically has send permission for that channel (taking into account all roles and overrides), otherwise it will check if it has the guild wide send permission. If the bot lacks send permissions, it will attempt to DM the response to the user sending the command instead.
 
-### check \<username#0000\> \<username#0001\> ...
+### check \<user\> \<user\> ...
 Checks if one or more usernames have access to bot commands. If a user has the Manage Server permission, their name will be listed followed by ":manage". If they do not, but have the required role, they are listed followed by ":role". Users without permissions are listed separately. Bot users never have permission to use the bot, and are followed by ":bot". A third list is used for any users not found in the server.
 
 ### setupchan \<One or more ChannelMentions\>
@@ -28,10 +28,10 @@ Creates the 'StreamManage' role if not already present, then on each channel men
 * Bot user: Allow: Read Messages, Send Messages
 In short, it sets up a read only channel for announcements, while still allowing the bot and users who manage it to speak there. This is a typical setup for many servers for their announcement channel, and saves time setting it up manually. It is not required, and manual editing afterwards won't cause any issues with the bot as long as its permissions are maintained.
 
-### add \<username#0000\> \<username#0001\> ...
+### add \<user\> \<user\> ...
 Makes the 'StreamManage' role if not already present, then adds it to the given users. Added and not found users are listed separately in the output. Note that bot accounts are NEVER allowed to access commands regardless of role/permissions.
 
-### remove \<username#0000\> \<username#0001\> ...
+### remove \<user\> \<user\> ...
 Removes the required role to access bot commands from the given users. Removed and not found users are listed separately in the output.
 
 ### notifyon
