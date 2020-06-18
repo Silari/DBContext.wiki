@@ -16,6 +16,9 @@
 * Lots of fixes for style and general cleanup of code. Documentation added to most functions.
 * Added restart command, which saves tempdata same as quit.
 * detailembed for all contexts now uses streammsg instead of it's own message.
+### HOTFIX
+* manage no longer makes the notify role mentionable, permanently or temporarily, since Discord fixed the bug preventing it from mentioning roles despite having permission to do so.
+* Timeouts for API calls were reduced from 60 to 30 seconds. This has improved the error handling, and usually ensures that the bot responds to commands before the typing indicator disappears.
 # 1.0 Changelog:
 FULL RELEASE WOO
 
