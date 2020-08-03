@@ -1,3 +1,11 @@
+# 1.2 Changelog:
+### BACKEND
+* Added custom message cache and disabled discord.py's. This saves RAM and ensures the messages we use are cached.
+* Added rmmsg and updated setmsgid to handle added/removing SavedMSG and the cache.
+* Added savednames async generator to iterate over all unique stream names with a saved message ID. 
+  * Used by updatewrapper to find SavedMSGs to verify.
+* Added savedids async generator to iterate over all saved message IDs, optionally only those for the given stream name.
+  * Used in removemsg and updatemsg to find the oldest ID for a stream.
 # 1.1 Changelog:
 ### GENERAL
 * manage modules check, add, and remove commands will now accept usernames in mention, username#0000, or user id format.
