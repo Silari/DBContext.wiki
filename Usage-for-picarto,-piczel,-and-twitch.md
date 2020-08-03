@@ -27,6 +27,7 @@ One of 'showadult', 'hideadult', 'noadult'
 * **showadult** is the default option and shows all streams normally, regardless if the API has marked them as adult.
 * **hideadult** disables the stream preview in the embed if the API marks the stream as adult. If a stream is marked as adult after announcement the stream preview will be removed when the message is edited, if edits are enabled.
 * **noadult** will not announce any streams that the API marks as adult. If a stream is marked as adult after announcement it works the same as the hideadult option.
+**DO NOT RELY ON THIS OPTION TO 100% SHIELD YOUR USERS FROM ADULT CONTENT.** If the streamer does not enable their adult option, or if an image preview is not updated, adult content may still be displayed.
 ## streamoption \<streamname\> \<Optional list of options\> \<Optional ChannelMention\>
 This command works similarly to the 'option' command, except the given options are set only for a specific stream. If no options are given, any currently set overrides are listed. A channel can be mentioned to set the announcement channel for this stream to that channel instead. The 'clear' option will again remove any set options, including any set channel.
 
