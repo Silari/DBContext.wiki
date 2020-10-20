@@ -6,6 +6,8 @@
   * Used by updatewrapper to find SavedMSGs to verify.
 * Added savedids async generator to iterate over all saved message IDs, optionally only those for the given stream name.
   * Used in removemsg and updatemsg to find the oldest ID for a stream.
+### HOTFIX
+* Fixed an issue with adding offline streams in Piczel due to not updating a function reference.
 # 1.1 Changelog:
 ### GENERAL
 * manage modules check, add, and remove commands will now accept usernames in mention, username#0000, or user id format.
