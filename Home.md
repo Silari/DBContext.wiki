@@ -16,7 +16,7 @@ Once the bot is in the server, you can set it to watch a stream with just 2 comm
 
 `@PicartoWatch twitch channel`
 
-`@PicartoWatch twitch add AngriestPat`
+`@PicartoWatch twitch add PatStaresAt`
 
 The channel command tells it what channel to put announcements in, and the add command tells it to add a new stream to announce. Once the stream comes online, the bot will send a message announcing it. The other pages on this wiki give more details on the available commands and options. 
 
