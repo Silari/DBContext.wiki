@@ -1,8 +1,27 @@
-# 1.3 Changelog - Not yet live, due to large changes:
+# 1.3 Changelog - Not yet live, due to large changes in the API:
 ### GENERAL
 * Updated for discord.py v1.5.1
   * This changes quite a few things in the back end due to Discord fundamentally changing how bots work.
-
+* detail and add commands will no longer attempt API calls if the API is down - instead returns a message stating it is down and to retry later.
+* Unknown commands once again prompt a message from the bot instead of being silently ignored.
+* Deleted announcement messages are now removed from the cache and SavedMSG - this allows them to be immediately re-announced and stops the bot from trying to edit them anymore.
+* Fix notify system breakage due to API changes.
+* Resolved issue where old announcement messages were not removed from list of announced streams if the channel or message were not found.
+* APIs are marked as down immediately on starting the bot - this should be updated by the initial check before the bot is even fully connected to Discord. If not, the API is almost certainly down even if it hasn't hit the timeout yet, so commands will give the proper API down message. Loading data successfully will also mark the API as up (since it meant the API was up recently).
+* Fixed help still showing 'listen' command - was changed to 'channel'.
+* Fixed missing character in help messages.
+### PICARTO
+* Corrected issue that did not remove the parent stream from the list of multi-stream partners.
+### TWITCH
+* Twitch module now grabs the user record for any streams that come online, which is preserved across update checks. This gives us a bit more information for their embeds: user avatar and total viewers are now part of simple and default announcement embeds, making them very similar to picarto/piczel embeds. Detail embeds from the detail command are unchanged.
+### BACKEND
+* Embed image is now removed without transforming to dict thanks to that being added to discord.py.
+* Changed deprecated fetch_offline_members parameter to Client to chunk_guilds_at_startup.
+* Fixed error when iterating over SavedMSG due to modifying the list mid-loop.
+* savedata no longer returns False if no data to save; instead return is optional.
+* loaddata type updated - only one dict.
+* Change to how acallapi checks for an HTML document return - mostly used to see if piczel is in maintenance mode.
+* API down logging now includes date and time of the occurrence.
 # 1.2 Changelog:
 ### BACKEND
 * Added custom message cache and disabled discord.py's. This saves RAM and ensures the messages we use are cached.
