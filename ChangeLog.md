@@ -1,3 +1,8 @@
+# 1.3 Changelog - Not yet live, due to large changes:
+### GENERAL
+* Updated for discord.py v1.5.1
+  * This changes quite a few things in the back end due to Discord fundamentally changing how bots work.
+
 # 1.2 Changelog:
 ### BACKEND
 * Added custom message cache and disabled discord.py's. This saves RAM and ensures the messages we use are cached.
@@ -170,7 +175,7 @@ announce handles Forbidden errors when sending the announcement.
 * basecontext handles attempting editing announcement when no announcement was saved.
 * basecontext uses more specific exceptions for error catching, to avoid hiding unexpected errors.
 * Closing the bot is handled more gracefully.
-* Twitch module now uses properly aiohttp for all connections.
+* Twitch module now properly uses aiohttp for all connections.
 * Added a small purpose-built module for one server to handle unwanted role changes.'''
 # 0.5 from 0.4 Changelog:
 ### GENERAL
