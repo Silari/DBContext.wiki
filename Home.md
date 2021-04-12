@@ -1,3 +1,5 @@
+**IMPORTANT NOTE AS OF 4/12/2021** The Picarto API is currently partially broken due to the updates they've been having. While I've updated the bot to use the new API, as of 4/8 the API does not show streams marked mature, thus the bot can not announce them. Streams that are not marked as mature are not affected and can be announced normally. Previously the API would not even acknowledge a stream existed if it was mature - that was fixed and the API worked normally for a short while, until this issue resurfaced. The bot will automatically begin working normally again once Picarto has fixed their issue - there is nothing more I can do on my end.
+
 Welcome to the DBContext wiki!
 
 This page covers the usage of bots based on dbcontext, particularly the instance running as the PicartoWatch bot. Much of the following would apply to any instance of dbcontext, but their invite link and user name would of course differ.
