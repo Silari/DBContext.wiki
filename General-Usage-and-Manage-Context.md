@@ -37,7 +37,12 @@ Removes the required role to access bot commands from the given users. Removed a
 ### notifyon
 This enables the notification system for all contexts which use it. It creates the StreamNotify role if not already present and gives it only the mentionable attribute. It then sends a message to the channel where the command was given, pins it, and adds the 🔉 (: sound :) reaction to it. Users can add that reaction to the message to be given the StreamNotify role, and while the setting is active all announcements will mention the StreamNotify role. If the setting is already active, it will check if it's message is still available, and recreate the StreamNotify role if needed. If an issue is found it will be included in the response. Unsetting the 🔉 (: sound :) reaction will make the bot remove it from the user. Additionally, setting the :mute: (: mute :) reaction will remove the role as an alternative if the normal method isn't working.
 
-The built in contexts of picarto, twitch, and piczel can use the notifyoff option to turn off the setting individually. Setting the notify option for the context will cause it to rely on the global setting for notifications again.
+The built in contexts of picarto, twitch, and piczel can use the notifyoff option to turn off the setting individually. Setting the notify option for the context will cause it to rely on the global setting for notifications again. Setting this option overrides the notifyrole option.
+
+### notifyrole <roletouse>
+This causes the bot to mention the given role when announcements are made, instead of using the built-in and managed notification role that notifyon uses. This is useful if you have another bot managing stream announcement roles. The role given can be a mention of a role, or the role name. Using a mention avoids some potential issues with attempting to find the role.
+
+Setting this option overrides the notifyon option.
 
 ### notifyoff
-This turns off the notification system globally and unpins the message. The role will not be deleted, and users who had it will retain the role in order to allow it to be toggled back on without needing users to re-add themselves. The role can be manually deleted in order to remove it from all users - the bot will remake it when notifications are turned back on.
+This turns off the notification system globally, unpins the message, and unsets the notifyrole option. The role will not be deleted, and users who had it will retain the role in order to allow it to be toggled back on without needing users to re-add themselves. The role can be manually deleted in order to remove it from all users - the bot will remake it when notifications are turned back on.
