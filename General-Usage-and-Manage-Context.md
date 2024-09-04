@@ -39,7 +39,7 @@ This enables the notification system for all contexts which use it. It creates t
 
 The built in contexts of picarto, twitch, and piczel can use the notifyoff option to turn off the setting individually. Setting the notify option for the context will cause it to rely on the global setting for notifications again. Setting this option overrides the notifyrole option.
 
-### notifyrole <roletouse>
+### notifyrole \<roletouse\>
 This causes the bot to mention the given role when announcements are made, instead of using the built-in and managed notification role that notifyon uses. This is useful if you have another bot managing stream announcement roles. The role given can be a mention of a role, or the role name. Using a mention avoids some potential issues with attempting to find the role.
 
 Setting this option overrides the notifyon option.
