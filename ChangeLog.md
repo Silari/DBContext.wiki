@@ -1,3 +1,7 @@
+# 1.4 Changelog - Not yet live, due to large changes in the API:
+### GENERAL
+* Updated for discord.py v1.7.3
+* Added notifyrole option to manage context, which changes what role is notified when streams are announced. This is useful in case you have another bot to manage roles for your server.
 # 1.3 Changelog - Not yet live, due to large changes in the API:
 ### GENERAL
 * Updated for discord.py v1.5.1
