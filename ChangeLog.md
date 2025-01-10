@@ -1,4 +1,5 @@
 # 1.5 Changelog:
+### GENERAL
 * Updated to discord.py v2.4.0
 * This brings a lot of changes, most notably converting all available commands to slash commands. They work identically to the existing commands, except instead of prefacing the command with @PicartoWatch, you would type /<command> <parameters>. The discord app will assist with filling in parameters and provide descriptions of the commands and parameters.
 # 1.4 Changelog:
