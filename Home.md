@@ -18,9 +18,19 @@ Once the bot is in the server, you can set it to watch a stream with just 2 comm
 
 `@PicartoWatch twitch add PatStaresAt`
 
+**NEW FOR 1.5 UPDATE**
+Slash commands are available, which have the same syntax and parameters. In the new update, instead of the above commands, you would use the following slash commands:
+
+`/twitch channel`
+
+`/twitch add PatStaresAt`
+
+Discord will help you by showing you what the parameters expected are.
+**END OF 1.5 SPECIFIC CONTENT**
+
 The channel command tells it what channel to put announcements in, and the add command tells it to add a new stream to announce. Once the stream comes online, the bot will send a message announcing it. The other pages on this wiki give more details on the available commands and options. 
 
 # Notes on Documentation
-Where a command asks for a \<ChannelMention\>, it means using the #channelname format such that it creates a clickable channel mention.
+Where a command asks for a \<ChannelMention\>, it means using the #channelname format such that it creates a clickable channel mention. **For 1.5** discord will assist you in making this by having you select a channel directly when using commands that need one.
 
-Where a command asks for a \<user\>, it means to specify a user using any of the following formats: A valid @Username mention, a username and discriminator combo in username#0000 format, or a discord user id snowflake (which are typically only viewable in developer mode).
+Where a command asks for a \<user\>, it means to specify a user using any of the following formats: A valid @Username mention, a username and discriminator combo in username#0000 format, or a discord user id snowflake (which are typically only viewable in developer mode). **For 1.5** discord will assist you by having you select a user directly from a list of users.
