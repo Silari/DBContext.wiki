@@ -1,8 +1,11 @@
-# 1.4 Changelog - Not yet live, due to large changes in the API:
+# 1.5 Changelog:
+* Updated to discord.py v2.4.0
+* This brings a lot of changes, most notably converting all available commands to slash commands. They work identically to the existing commands, except instead of prefacing the command with @PicartoWatch, you would type /<command> <parameters>. The discord app will assist with filling in parameters and provide descriptions of the commands and parameters.
+# 1.4 Changelog:
 ### GENERAL
 * Updated for discord.py v1.7.3
 * Added notifyrole option to manage context, which changes what role is notified when streams are announced. This is useful in case you have another bot to manage roles for your server.
-# 1.3 Changelog - Not yet live, due to large changes in the API:
+# 1.3 Changelog:
 ### GENERAL
 * Updated for discord.py v1.5.1
   * This changes quite a few things in the back end due to Discord fundamentally changing how bots work.
