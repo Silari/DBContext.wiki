@@ -25,7 +25,7 @@ Slash commands are available, which have the same syntax and parameters. In the 
 
 `/twitch add PatStaresAt`
 
-Discord will help you by showing you what the parameters expected are.
+Discord will help you by showing you what the parameters expected are. Going forward, you should **ALWAYS* be using the slash commands instead - the other method will be removed/stop working when Discord starts enforcing certain bot limitations.
 **END OF 1.5 SPECIFIC CONTENT**
 
 The channel command tells it what channel to put announcements in, and the add command tells it to add a new stream to announce. Once the stream comes online, the bot will send a message announcing it. The other pages on this wiki give more details on the available commands and options. 
