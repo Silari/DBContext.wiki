@@ -2,6 +2,7 @@
 ### GENERAL
 * Updated to discord.py v2.4.0
 * This brings a lot of changes, most notably converting all available commands to slash commands. They work identically to the existing commands, except instead of prefacing the command with @PicartoWatch, you would type /<command> <parameters>. The discord app will assist with filling in parameters and provide descriptions of the commands and parameters.
+* If the notifyon command is set in the manage context, announcements will have buttons for users to add/remove the role on themselves. These won't appear if the notifyrole option is active, as the bot doesn't manage that role.
 # 1.4 Changelog:
 ### GENERAL
 * Updated for discord.py v1.7.3
