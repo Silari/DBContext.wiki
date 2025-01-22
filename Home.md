@@ -33,4 +33,4 @@ The channel command tells it what channel to put announcements in, and the add c
 # Notes on Documentation
 Where a command asks for a \<ChannelMention\>, it means using the #channelname format such that it creates a clickable channel mention. **For 1.5** discord will assist you in making this by having you select a channel directly when using commands that need one.
 
-Where a command asks for a \<user\>, it means to specify a user using any of the following formats: A valid @Username mention, a username and discriminator combo in username#0000 format, or a discord user id snowflake (which are typically only viewable in developer mode). **For 1.5** discord will assist you by having you select a user directly from a list of users.
+**CHANGED** Where a command asks for a \<user\>, it means to specify a user using any of the following formats: A valid @Username mention, or a discord user id snowflake (which are typically only viewable in developer mode). A username will not work due to changes in how bots work. **For 1.5** Discord will assist you by having you select a user directly from a list of users when using a slash command.
